@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criminology Student Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #000; 
+            color: #fff; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        .background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: filter 0.3s ease; 
+        }
+        .background.blurred {
+            filter: blur(5px); 
+        }
+        
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 10s infinite linear;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+        .container {
+            max-width: 800px;
+            width: 90%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px); 
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); 
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+        }
+        header h1 {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #fff;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 2px solid #fff; 
+            animation: typing 3s steps(20, end), blink-caret 0.75s step-end infinite;
+        }
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #fff; }
+        }
+        header p {
+            font-size: 1.2em;
+            color: #ccc; 
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out 3s both, pulse 2s infinite 4s; 
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        nav {
+            margin-bottom: 30px;
+        }
+        .button {
+            display: inline-block;
+            padding: 12px 24px;
+            margin: 0 10px;
+            background-color: #333;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+        .button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        .button:hover::before {
+            left: 100%;
+        }
+        .button:hover {
+            background-color: #666; 
+            transform: scale(1.05) translateY(-5px); 
+            box-shadow: 0 5px 15px rgba(102, 102, 102, 0.3);
+        }
+        .button.active {
+            background-color: #888; 
+            box-shadow: 0 0 10px rgba(136, 136, 136, 0.5);
+        }
+       
+        .modal {
+            display: none; 
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8); 
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+        .modal-content {
+            background: #111; 
+            border-radius: 15px;
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        
+        #skills-modal .modal-content {
+            max-width: 900px; 
+        }
+        .modal.show .modal-content {
+            transform: scale(1);
+        }
+        .modal h2 {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+        .modal p, .modal ul {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #ccc;
+        }
+        .modal ul {
+            list-style: none;
+            padding: 0;
+        }
+        .modal li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease; 
+        }
+        .modal li:hover {
+            transform: translateX(10px); 
+        }
+        .modal li i {
+            margin-right: 10px;
+            color: #888; 
+            transition: transform 0.3s ease; 
+        }
+        .modal li:hover i {
+            transform: rotate(360deg); 
+        }
+        .modal .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .modal .contact-item {
+            margin: 10px;
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease; 
+        }
+        .modal .contact-item:hover {
+            transform: scale(1.1); 
+        }
+        .modal .contact-item i {
+            margin-right: 8px;
+            color: #888;
+        }
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            color: #ccc;
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .close-btn:hover {
+            color: #fff;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            header h1 {
+                font-size: 2em;
+            }
+            .button {
+                display: block;
+                margin: 10px 0;
+            }
+            .modal-content {
+                padding: 20px;
+            }
+            #skills-modal .modal-content {
+                max-width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background" id="background">
+        <div class="particles" id="particles"></div>
+        <div class="container">
+            <header>
+                <h1>Your Name</h1>
+                <p>Criminology Student | Dedicated to Justice and Research</p>
+            </header>
+            
+            <nav>
+                <button class="button" id="about-btn">About</button>
+                <button class="button" id="skills-btn">Skills</button>
+                <button class="button" id="contact-btn">Contact</button>
+            </nav>
+        </div>
+    </div>
+
+    <div class="modal" id="about-modal">
+        <div class="modal-content">
+            <button class="close-btn" id="close-about">&times;</button>
+            <h2>About Me</h2>
+            <p>As a criminology student, I am passionate about understanding the root causes of crime and developing evidence-based solutions to enhance public safety. My studies focus on criminal justice systems, forensic analysis, and policy reform. I believe in using research to drive meaningful change in society.</p>
+        </div>
+    </div>
+
+    <div class="modal" id="skills-modal">
+        <div class="modal-content">
+            <button class="close-btn" id="close-skills">&times;</button>
+            <h2>Skills</h2>
+            <ul>
+                <li><i class="fas fa-search"></i><strong>Research & Analysis: </strong> Proficient in data collection, statistical analysis, and case study evaluation.</li>
+                <li><i class="fas fa-microscope"></i><strong>Forensic Knowledge: </strong> Familiar with crime scene investigation techniques and evidence handling.</li>
+                <li><i class="fas fa-comments"></i><strong>Communication: </strong> Skilled in presenting findings and advocating for justice reforms.</li>
+                <li><i class="fas fa-tools"></i><strong>Tools: </strong> Experienced with software like SPSS, GIS for crime mapping, and legal databases.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="modal" id="contact-modal">
+        <div class="modal-content">
+            <button class="close-btn" id="close-contact">&times;</button>
+            <h2>Contact</h2>
+            <div class="contact-info">
+                <div class="contact-item"><i class="fas fa-envelope"></i>Email: Ravenjuan75@gmail.com</div>
+                <div class="contact-item"><i class="fas fa-phone"></i>Phone: 09378982326</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 10 + 's';
+            particle.style.width = particle.style.height = Math.random() * 5 + 2 + 'px';
+            particlesContainer.appendChild(particle);
+        }
+
+        const buttons = document.querySelectorAll('.button');
+        const modals = document.querySelectorAll('.modal');
+        const background = document.getElementById('background');
+
+        function showModal(modalId) {
+            modals.forEach(modal => {
+                modal.classList.remove('show');
+            });
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(modalId).classList.add('show');
+            background.classList.add('blurred');
+        }
+
+        function hideModal() {
+            modals.forEach(modal => {
+                modal.classList.remove('show');
+            });
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            background.classList.remove('blurred');
+        }
+
+        document.getElementById('about-btn').addEventListener('click', function() {
+            showModal('about-modal');
+            this.classList.add('active');
+        });
+        document.getElementById('skills-btn').addEventListener('click', function() {
+            showModal('skills-modal');
+            this.classList.add('active');
+        });
+        document.getElementById('contact-btn').addEventListener('click', function() {
+            showModal('contact-modal');
+            this.classList.add('active');
+        });
+
+        document.getElementById('close-about').addEventListener('click', hideModal);
+        document.getElementById('close-skills').addEventListener('click', hideModal);
+        document.getElementById('close-contact').addEventListener('click', hideModal);
+
+        modals.forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    hideModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
